@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+
+
+
+<meta name="description" content="post NO PUBLICADO sobre la instalacion de postgresql" />
+<meta name="author" content="avelezd + github" />
+<link rel="canonical" href="http://0.0.0.0:4000/psql_postgresql_interactive_terminal/" />
+
+<meta property="og:site_name" content="avelezd + github" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Como instalar PostgreSQL 10.10 en Ubuntu 18.04" />
+<meta property="og:description" content="post NO PUBLICADO sobre la instalacion de postgresql" />
+<meta property="og:url" content="http://0.0.0.0:4000/psql_postgresql_interactive_terminal/" />
+<meta property="og:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Como instalar PostgreSQL 10.10 en Ubuntu 18.04" />
+<meta name="twitter:description" content="post NO PUBLICADO sobre la instalacion de postgresql" />
+<meta name="twitter:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+
+    <title>Como instalar PostgreSQL 10.10 en Ubuntu 18.04 – avelezd + github – Machine learning | Data science | Research lab</title>
+
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <link rel="alternate" type="application/rss+xml" title="avelezd + github - Machine learning | Data science | Research lab" href="/feed.xml" />
+
+    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+  </head>
+
+  <body>
+    <div class="wrapper-masthead">
+      <div class="container">
+        <header class="masthead clearfix">
+          <a href="/" class="site-avatar"><img src="/images/chip128.png" alt="avelezd + github" /></a>
+
+          <div class="site-info">
+            <h1 class="site-name"><a href="/">avelezd + github</a></h1>
+            <p class="site-description">Machine learning | Data science | Research lab</p>
+          </div>
+
+          <nav>
+            <a href="/">Blog</a>
+            <a href="/about">About</a>
+          </nav>
+        </header>
+      </div>
+    </div>
+
+    <div id="main" role="main" class="container">
+      <article class="post">
+  <h1>Como instalar PostgreSQL 10.10 en Ubuntu 18.04</h1>
+
+  <div class="entry">
+    <p>En este articulo describe los siguientes pasos:</p>
+
+<ul>
+  <li>Instalar PostgreSQL desde línea de comandos</li>
+  <li>Crear usuarios y bases de datos usando psql</li>
+  <li>Configurar DBeaver para administrar las bases de datos</li>
+</ul>
+
+<p>Este es un sencillo tutorial que escribí mientras instalaba sobre  mi Ubuntu 18.04 Bionic Beaver un motor de base de datos PostgreSQL 10.10, luego con la ayuda de terminal interactiva de PostgreSQL (<strong>psql</strong>) crear un nuevo usuario y una nueva base de datos  asociado al usuario de mi maquina, finalmente para la administración y manipulación de los datos elegí el cliente SQL DBveaber.</p>
+
+<p><img src="/images/articles/postgresql_logo280x247.jpg" alt="PostgreSQL Logo" />
+<img src="/images/articles/dbeaver_logo352x137.png" alt="DBeaver Logo" /></p>
+
+<p>La mayor parte de la información la encontré en <a href="https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04">How To Install and Use PostgreSQL on Ubuntu 18.04</a>, si desea ampliar la información de este árticulo le recomiendo que lo lea.</p>
+
+<h2 id="instalando-postgresql">Instalando PostgreSQL</h2>
+<p>Los repositorios de Ubuntu por defecto contienen los paquetes de Postgres, por lo que se puede instalar directamente usando <code class="language-plaintext highlighter-rouge">apt</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> sudo apt update
+ sudo apt install postgresql postgresql-contrib
+</code></pre></div></div>
+
+<h3 id="que-es-postgresql-contrib"><em>¿Que es postgresql-contrib?</em></h3>
+<p><em>El paquete llamado <code class="language-plaintext highlighter-rouge">contrib</code>, según se describe en <a href="https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781788474481/1/ch01lvl1sec16/postgresql-contrib">PostgreSQL 10 High Performance</a>, contiene módulos que hacen parte del core de postgreSQL pero que no son necesarias para su funcionamiento, lo cual no me resultó muy claro, así que busqué un poco más y encontré en la documentación oficial de PostgreSQL un dato más concreto.</em></p>
+
+<p><em><code class="language-plaintext highlighter-rouge">contrib</code> parece ser un grupo de módulos útiles que aún se encuentran en un estado muy experimental, que muy pocas personas usan, como lo describen en <a href="https://www.postgresql.org/docs/current/contrib.html">Appendix F. Additional Supplied Modules</a>. Está respuesta tampoco me resultó del todo clara pero parece que algunas de las herramientas de análisis que incluye pueden ser útiles, así que lo instalé de todos modos pero NO es necesario para el proceso que estamos haciendo.</em></p>
+
+<p>Luego de la instalación se crea una nueva cuenta de usuario de Ubuntu llamada <strong>postgres</strong>, si se ejecuta el comando <strong><code class="language-plaintext highlighter-rouge">cat /etc/passwd | grep postgres</code></strong> en la terminal y el resultado debería ser muy similar a esto:</p>
+
+<p><img src="/images/articles/etc_password_postgres.png" alt="Usuario postgres ubuntu" /></p>
+
+<p>Esto sucede porque por defecto PostgreSQL está configurado para usar el tipo de autenticación <code class="language-plaintext highlighter-rouge">ident</code>, el cual permite utilizar un usuario del sistema operativo como usuario válido de la base de datos. PostgreSQL soporta multiples métodos para la autenticación de clientes, si desea conocer más sobre configuraciones alternativas puede referirse a <a href="http://www.postgresql.org/docs/current/static/admin.html">PostgreSQL Administrator’s Guide</a>.</p>
+
+<p>En este momento el motor de base de datos está instalado y funcionando, para poder usarlo vamos a cambiar de usuario por nuevo creado por defecto usando.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sudo -i -u postgres
+</code></pre></div></div>
+<p>desde ahí directamente se puede ejecutar la terminal interactiva de PostgreSQL conocida como <strong>psql</strong>, ejecutando el comando:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pslq
+</code></pre></div></div>
+
+<p>psql es el front-end terminal-based para PostgresQL, permite interactuar directamente con el motor de base de datos, para más información acerca de psql refierase al documento oficial de <a href="https://www.postgresql.org/docs/12/app-psql.html">psql</a></p>
+
+<p><img src="/images/articles/psql_prompt.png" alt="Ususario Postgres" /></p>
+
+<p>Al momento de iniciar el prompt con el usuario postgres debería obteber una imagen similar a la anterior, desde este punto vamos a poder  administrar el motor de la base de datos, inicialmente el usuario postgres está conectado a una base de datos con el mismo nombre. A esta altura tenemos instalado un motor de base de datos funcional, lo que vamos a hacer en adelante será crear un nuevo usuario asociado a un usuario existente en nuestra máquina.</p>
+
+<h2 id="configuración-básica-usando-psql">Configuración básica usando psql</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\l
+</code></pre></div></div>
+<p>Lista de las bases de datos existentes.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\du
+</code></pre></div></div>
+<p>Lista de usuarios existentes en la base de datos.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nx">fancyAlert</span><span class="p">(</span><span class="nx">arg</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">if</span><span class="p">(</span><span class="nx">arg</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">$</span><span class="p">.</span><span class="nx">facebox</span><span class="p">({</span><span class="na">div</span><span class="p">:</span><span class="dl">'</span><span class="s1">#foo</span><span class="dl">'</span><span class="p">})</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+
+  </div>
+
+  <div class="date">
+    Escrito el <time datetime="2019-12-27T00:00:00+00:00">
+
+27 de diciembre de 2019
+</time>
+  </div>
+
+  
+</article>
+
+    </div>
+
+    <div class="wrapper-footer">
+      <div class="container">
+        <footer class="footer">
+          
+
+
+
+<a href="https://github.com/avelezd"><i class="svg-icon github"></i></a>
+
+<a href="https://www.linkedin.com/in/avelezd"><i class="svg-icon linkedin"></i></a>
+
+
+
+
+
+
+        </footer>
+      </div>
+    </div>
+
+    
+
+  </body>
+</html>

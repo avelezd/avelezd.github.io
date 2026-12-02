@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+
+
+
+<meta name="description" content="Pruebas de consultas sobre grafo de slack." />
+<meta name="author" content="avelezd + github" />
+<link rel="canonical" href="http://0.0.0.0:4000/slack_knowledge_graph/" />
+
+<meta property="og:site_name" content="avelezd + github" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Slack Knowledge Graph" />
+<meta property="og:description" content="Pruebas de consultas sobre grafo de slack." />
+<meta property="og:url" content="http://0.0.0.0:4000/slack_knowledge_graph/" />
+<meta property="og:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Slack Knowledge Graph" />
+<meta name="twitter:description" content="Pruebas de consultas sobre grafo de slack." />
+<meta name="twitter:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+
+    <title>Slack Knowledge Graph – avelezd + github – Machine learning | Data science | Research lab</title>
+
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <link rel="alternate" type="application/rss+xml" title="avelezd + github - Machine learning | Data science | Research lab" href="/feed.xml" />
+
+    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+  </head>
+
+  <body>
+    <div class="wrapper-masthead">
+      <div class="container">
+        <header class="masthead clearfix">
+          <a href="/" class="site-avatar"><img src="/images/chip128.png" alt="avelezd + github" /></a>
+
+          <div class="site-info">
+            <h1 class="site-name"><a href="/">avelezd + github</a></h1>
+            <p class="site-description">Machine learning | Data science | Research lab</p>
+          </div>
+
+          <nav>
+            <a href="/">Blog</a>
+            <a href="/about">About</a>
+          </nav>
+        </header>
+      </div>
+    </div>
+
+    <div id="main" role="main" class="container">
+      <article class="post">
+  <h1>Slack Knowledge Graph</h1>
+
+  <div class="entry">
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MATCH (u:User)-[:POSTED]-&gt;(m:Message)&lt;-[:TO_MESSAGE]-(r:Reaction)&lt;-[:REACTED]-(u2:User)
+RETURN u.name AS name, count(r) AS reactions,
+       count(distinct u2) as reacters
+ORDER BY reacters DESC
+LIMIT 10
+</code></pre></div></div>
+
+<h1 id="todos-los-mensajes-con-mas-reacciones-del-tipo-heart">todos los mensajes con mas reacciones del tipo “heart”</h1>
+
+<p>MATCH (m:Message)-[:TO_MESSAGE]-(r:Reaction)-[type:REACTION_TYPE]-(e:Emoji)
+WHERE e.name = ‘heart’
+RETURN m,count(r) as reactions
+ORDER BY reactions DESC
+LIMIT 10</p>
+
+<h1 id="mensajes-enviados-por-masoero-para-ver-que-msg-fue-el-que-mas-reacciones-tuvo">Mensajes enviados por Masoero para ver que msg fue el que mas reacciones tuvo</h1>
+
+<p>MATCH (u:User)-[:POSTED]-&gt;(m:Message)&lt;-[:TO_MESSAGE]-(r:Reaction)&lt;-[:REACTED]-(u2:User)
+WHERE u.last_name=’Masoero’
+RETURN m.text, count(r) AS reactions
+ORDER BY reactions DESC
+LIMIT 10</p>
+
+<h1 id="los-mensajes-mas-populares-en-el-channel-general">Los mensajes mas populares en el channel “general”</h1>
+
+<p>MATCH (u:User)-[:POSTED]-(m:Message)-[:TO_MESSAGE]-(r:Reaction)-[type:REACTION_TYPE]-(e:Emoji)
+WHERE exists((m)-[:IN_CHANNEL]-&gt;(:Channel {name: ‘general’}))
+RETURN m,count(r) as reactions, u
+ORDER BY reactions DESC
+LIMIT 50</p>
+
+
+  </div>
+
+  <div class="date">
+    Escrito el <time datetime="2020-10-31T00:00:00+00:00">
+
+31 de octubre de 2020
+</time>
+  </div>
+
+  
+</article>
+
+    </div>
+
+    <div class="wrapper-footer">
+      <div class="container">
+        <footer class="footer">
+          
+
+
+
+<a href="https://github.com/avelezd"><i class="svg-icon github"></i></a>
+
+<a href="https://www.linkedin.com/in/avelezd"><i class="svg-icon linkedin"></i></a>
+
+
+
+
+
+
+        </footer>
+      </div>
+    </div>
+
+    
+
+  </body>
+</html>

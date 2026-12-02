@@ -1,0 +1,12 @@
+---
+layout: post
+image: /images/articles/defaultbk.png
+title: Web scraping o sacarle un dulce a un nene.
+resume: Web scraping es una técnica que explora el código fuente de una página web y extrae información directamente de la estructura HTML, la mayorí de las veces parece un juego de niños pero exiten diferentes problemas que no permiten que sea tan sencillo, en este artículo hago unas descripción (espero que completa) del proceso de web scraping y sus utilidades.
+---
+
+# Web scraping -¡Que es? y ¡Para que sirve?
+Las técnicas de scraping se definen generalmente por la capacidad de extraer información de un recurso web (URL) con contiene código HTML. Es decir que el desarrollo de aplicaciones de web scraping involucra la construccion de un programa que envie una solicitud tipo GET y que la respuesta de ese server sea procesada para extraer la información reuqerida.
+Sirve para extraer información de manera recurrende de diferentes páginas y alimentar un proceso posterior de que usa esos datos para realizar algunas transforaciones.
+
+

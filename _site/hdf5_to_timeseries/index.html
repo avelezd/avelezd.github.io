@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+
+
+
+<meta name="description" content="Continuando con el análisis del flujo de tráfico registrado en archivos HDF5, este post describe como manipular estos archivos para obtener información en fo..." />
+<meta name="author" content="avelezd + github" />
+<link rel="canonical" href="http://0.0.0.0:4000/hdf5_to_timeseries/" />
+
+<meta property="og:site_name" content="avelezd + github" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Transformando HDF5 files en series de tiempo" />
+<meta property="og:description" content="Continuando con el análisis del flujo de tráfico registrado en archivos HDF5, este post describe como manipular estos archivos para obtener información en fo..." />
+<meta property="og:url" content="http://0.0.0.0:4000/hdf5_to_timeseries/" />
+<meta property="og:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Transformando HDF5 files en series de tiempo" />
+<meta name="twitter:description" content="Continuando con el análisis del flujo de tráfico registrado en archivos HDF5, este post describe como manipular estos archivos para obtener información en fo..." />
+<meta name="twitter:image" content="http://0.0.0.0:4000/images/articles/defaultbk.png" />
+
+
+    <title>Transformando HDF5 files en series de tiempo – avelezd + github – Machine learning | Data science | Research lab</title>
+
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <link rel="alternate" type="application/rss+xml" title="avelezd + github - Machine learning | Data science | Research lab" href="/feed.xml" />
+
+    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
+  </head>
+
+  <body>
+    <div class="wrapper-masthead">
+      <div class="container">
+        <header class="masthead clearfix">
+          <a href="/" class="site-avatar"><img src="/images/chip128.png" alt="avelezd + github" /></a>
+
+          <div class="site-info">
+            <h1 class="site-name"><a href="/">avelezd + github</a></h1>
+            <p class="site-description">Machine learning | Data science | Research lab</p>
+          </div>
+
+          <nav>
+            <a href="/">Blog</a>
+            <a href="/about">About</a>
+          </nav>
+        </header>
+      </div>
+    </div>
+
+    <div id="main" role="main" class="container">
+      <article class="post">
+  <h1>Transformando HDF5 files en series de tiempo</h1>
+
+  <div class="entry">
+    <p>En post anteriores habia mencionado que el HDF5 permiten almacenar arreglos multidimensionales de gran tamaño de manera eficiente, en este caso voy a utilizar un conjunto de datos que contiene información del flujo de tráfico de una ciudad similar al utilizado durante el post <a href="https://avelezd.github.io/maps_from_hdf5/">Ciudades en píxeles de tráfico</a>.</p>
+
+<p>Un proceso de  serie de tiempo es un proceso estocástico o una colección de variables aleatorias $ Y_{t} $</p>
+
+<h2 id="preparación-de-datos">Preparación de datos</h2>
+<p>Antes de aplicar cualquier método predicitivo es necesario transformar el conjunto de datos para ajustarlo a las necesidades de cada técnica, cada archivo HDF5 contiene 288 <em>frames</em> por canal, donde:</p>
+<ul>
+  <li>Un <em>frame</em> representa una imagen en pixeles del mapa de la ciudad y se define como una matriz de 496 filas por 435 filas.</li>
+  <li>Un <em>pixel</em> o celda de la matriz representa un rectangulo de apróximadamente 100mt X 100mt y contiene un valor entre 0 y 255 que representa la actividad del tráfico durante 5 minutos.</li>
+  <li>Cada <em>canal</em> separa el tipo de información que describe el comportamiento del flujo de tráfico en términos de volúmen, velocidad y dirección.
+Por lo tanto cada archivo contiene una <em>película</em> de 288 frames por canal que describe el flujo de tráfico en cada ciudad.</li>
+</ul>
+
+
+  </div>
+
+  <div class="date">
+    Escrito el <time datetime="2020-08-20T00:00:00+00:00">
+
+20 de agosto de 2020
+</time>
+  </div>
+
+  
+</article>
+
+    </div>
+
+    <div class="wrapper-footer">
+      <div class="container">
+        <footer class="footer">
+          
+
+
+
+<a href="https://github.com/avelezd"><i class="svg-icon github"></i></a>
+
+<a href="https://www.linkedin.com/in/avelezd"><i class="svg-icon linkedin"></i></a>
+
+
+
+
+
+
+        </footer>
+      </div>
+    </div>
+
+    
+
+  </body>
+</html>

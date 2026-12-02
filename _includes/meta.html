@@ -1,0 +1,23 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+{% assign meta_title = page.title | default: site.name %}
+{% assign meta_desc = page.description | default: page.resume | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 160 %}
+{% if meta_desc == blank %}{% assign meta_desc = site.description %}{% endif %}
+{% assign meta_image = page.image | default: '/images/chip128.png' | absolute_url %}
+
+<meta name="description" content="{{ meta_desc | escape }}" />
+<meta name="author" content="{{ site.name | escape }}" />
+<link rel="canonical" href="{{ page.url | absolute_url }}" />
+
+<meta property="og:site_name" content="{{ site.name | escape }}" />
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+<meta property="og:title" content="{{ meta_title | escape }}" />
+<meta property="og:description" content="{{ meta_desc | escape }}" />
+<meta property="og:url" content="{{ page.url | absolute_url }}" />
+<meta property="og:image" content="{{ meta_image }}" />
+
+<meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}" />
+<meta name="twitter:title" content="{{ meta_title | escape }}" />
+<meta name="twitter:description" content="{{ meta_desc | escape }}" />
+<meta name="twitter:image" content="{{ meta_image }}" />

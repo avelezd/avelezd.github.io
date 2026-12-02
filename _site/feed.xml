@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://0.0.0.0:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://0.0.0.0:4000/" rel="alternate" type="text/html" /><updated>2026-11-30T20:08:46+00:00</updated><id>http://0.0.0.0:4000/feed.xml</id><title type="html">avelezd + github</title><subtitle>Machine learning | Data science | Research lab</subtitle><entry><title type="html">Slack Knowledge Graph</title><link href="http://0.0.0.0:4000/slack_knowledge_graph/" rel="alternate" type="text/html" title="Slack Knowledge Graph" /><published>2020-10-31T00:00:00+00:00</published><updated>2020-10-31T00:00:00+00:00</updated><id>http://0.0.0.0:4000/slack_knowledge_graph</id><content type="html" xml:base="http://0.0.0.0:4000/slack_knowledge_graph/"><![CDATA[<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MATCH (u:User)-[:POSTED]-&gt;(m:Message)&lt;-[:TO_MESSAGE]-(r:Reaction)&lt;-[:REACTED]-(u2:User)
+RETURN u.name AS name, count(r) AS reactions,
+       count(distinct u2) as reacters
+ORDER BY reacters DESC
+LIMIT 10
+</code></pre></div></div>
+
+<h1 id="todos-los-mensajes-con-mas-reacciones-del-tipo-heart">todos los mensajes con mas reacciones del tipo “heart”</h1>
+
+<p>MATCH (m:Message)-[:TO_MESSAGE]-(r:Reaction)-[type:REACTION_TYPE]-(e:Emoji)
+WHERE e.name = ‘heart’
+RETURN m,count(r) as reactions
+ORDER BY reactions DESC
+LIMIT 10</p>
+
+<h1 id="mensajes-enviados-por-masoero-para-ver-que-msg-fue-el-que-mas-reacciones-tuvo">Mensajes enviados por Masoero para ver que msg fue el que mas reacciones tuvo</h1>
+
+<p>MATCH (u:User)-[:POSTED]-&gt;(m:Message)&lt;-[:TO_MESSAGE]-(r:Reaction)&lt;-[:REACTED]-(u2:User)
+WHERE u.last_name=’Masoero’
+RETURN m.text, count(r) AS reactions
+ORDER BY reactions DESC
+LIMIT 10</p>
+
+<h1 id="los-mensajes-mas-populares-en-el-channel-general">Los mensajes mas populares en el channel “general”</h1>
+
+<p>MATCH (u:User)-[:POSTED]-(m:Message)-[:TO_MESSAGE]-(r:Reaction)-[type:REACTION_TYPE]-(e:Emoji)
+WHERE exists((m)-[:IN_CHANNEL]-&gt;(:Channel {name: ‘general’}))
+RETURN m,count(r) as reactions, u
+ORDER BY reactions DESC
+LIMIT 50</p>]]></content><author><name></name></author><summary type="html"><![CDATA[MATCH (u:User)-[:POSTED]-&gt;(m:Message)&lt;-[:TO_MESSAGE]-(r:Reaction)&lt;-[:REACTED]-(u2:User) RETURN u.name AS name, count(r) AS reactions, count(distinct u2) as reacters ORDER BY reacters DESC LIMIT 10]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/defaultbk.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/defaultbk.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Transformando HDF5 files en series de tiempo</title><link href="http://0.0.0.0:4000/hdf5_to_timeseries/" rel="alternate" type="text/html" title="Transformando HDF5 files en series de tiempo" /><published>2020-08-20T00:00:00+00:00</published><updated>2020-08-20T00:00:00+00:00</updated><id>http://0.0.0.0:4000/hdf5_to_timeseries</id><content type="html" xml:base="http://0.0.0.0:4000/hdf5_to_timeseries/"><![CDATA[<p>En post anteriores habia mencionado que el HDF5 permiten almacenar arreglos multidimensionales de gran tamaño de manera eficiente, en este caso voy a utilizar un conjunto de datos que contiene información del flujo de tráfico de una ciudad similar al utilizado durante el post <a href="https://avelezd.github.io/maps_from_hdf5/">Ciudades en píxeles de tráfico</a>.</p>
+
+<p>Un proceso de  serie de tiempo es un proceso estocástico o una colección de variables aleatorias $ Y_{t} $</p>
+
+<h2 id="preparación-de-datos">Preparación de datos</h2>
+<p>Antes de aplicar cualquier método predicitivo es necesario transformar el conjunto de datos para ajustarlo a las necesidades de cada técnica, cada archivo HDF5 contiene 288 <em>frames</em> por canal, donde:</p>
+<ul>
+  <li>Un <em>frame</em> representa una imagen en pixeles del mapa de la ciudad y se define como una matriz de 496 filas por 435 filas.</li>
+  <li>Un <em>pixel</em> o celda de la matriz representa un rectangulo de apróximadamente 100mt X 100mt y contiene un valor entre 0 y 255 que representa la actividad del tráfico durante 5 minutos.</li>
+  <li>Cada <em>canal</em> separa el tipo de información que describe el comportamiento del flujo de tráfico en términos de volúmen, velocidad y dirección.
+Por lo tanto cada archivo contiene una <em>película</em> de 288 frames por canal que describe el flujo de tráfico en cada ciudad.</li>
+</ul>]]></content><author><name></name></author><summary type="html"><![CDATA[En post anteriores habia mencionado que el HDF5 permiten almacenar arreglos multidimensionales de gran tamaño de manera eficiente, en este caso voy a utilizar un conjunto de datos que contiene información del flujo de tráfico de una ciudad similar al utilizado durante el post Ciudades en píxeles de tráfico.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/defaultbk.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/defaultbk.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Ciudades en píxeles de tráfico</title><link href="http://0.0.0.0:4000/maps_from_hdf5/" rel="alternate" type="text/html" title="Ciudades en píxeles de tráfico" /><published>2020-04-28T00:00:00+00:00</published><updated>2020-04-28T00:00:00+00:00</updated><id>http://0.0.0.0:4000/maps_from_hdf5</id><content type="html" xml:base="http://0.0.0.0:4000/maps_from_hdf5/"><![CDATA[<p>El nombre de este post me sigue sonando extráño pero resúme bastante bien su contenido, desde hace un tiempo estoy trabajando con un conjunto de datos que describe el flujo de tráfico de 3 grandes ciudades europeas:</p>
+
+<ul>
+  <li><a href="https://es.wikipedia.org/wiki/Berl%C3%ADn">Berlín - Alemánia</a></li>
+  <li><a href="https://es.wikipedia.org/wiki/Estambul">Estambul - Turquía</a></li>
+  <li><a href="https://es.wikipedia.org/wiki/Mosc%C3%BA">Moscú - Rusia</a></li>
+</ul>
+
+<p>Los archivos fuente están en formato <a href="https://support.hdfgroup.org/HDF5/whatishdf5.html">HDF5</a> el cual permite almacenar grandes volúmnes de datos en arreglos multidimencionales. Cada archivo contiene 24 horas de información sobre el flujo de tráfico en una ciudad, representada en un arreglo de 4 dimensiones con valores entre 0 y 255.
+La verdad es que NO es muy cómodo validar la información de ésta manéra, así que dedíque algunas horas del fín de semana para generar mapas a partir de esos datos y el resultado es un poco de código python, este post y este lindo gif!</p>
+
+<center><img src="/images/articles/city-pixel/animacion_estambul_ch1.gif" alt="Estambul" width="300" align="center" /></center>
+
+<h2 id="que-contienen-los-archivos-hdf5-exactamente">¿Que contienen los archivos HDF5 exactamente?</h2>
+<p>como dije antes estos archivos contienen arreglos multidimensionales, los cuales tienen la forma {288, 495, 436, 3}, esto básicamente significa:</p>
+
+<ul>
+  <li><strong>288 bloques:</strong> Cada bloque representa 5 minútos de información generada, 288 bloques de 5 minutos son 24 horas de flujo de tráfico.</li>
+  <li><strong>495 píxeles de alto:</strong> Las ciudades fueron segmentadas en píxeles, cada píxel representa un espacio de apróximadamente 100x100 mts, cada píxel resúme la actividad del tráfico en ese lugar del mapa en un bloque de tiempo. Cada ciudad contiene 495 píxeles de alto.</li>
+  <li><strong>436 píxeles de ancho:</strong> Cada ciudad contiene 436 píxeles de ancho.</li>
+</ul>
+
+<center><img src="/images/articles/city-pixel/berlin_tessellation.png" alt="Estambul" width="600" align="center" /></center>
+
+<ul>
+  <li><strong>3 Canales:</strong> La información del tráfico está dividida en trés canáles diferentes: <em>volúmen, velocidad y dirección</em>.</li>
+</ul>
+
+<p>Entonces cuando nos referimos a un frame, estamos hablando de un bloque de 5 minutos que contiene 3 mapas (uno por cada canal), donde cada celda de la matriz de 495x436 contiene un valor escalado entre 0 y 255 que representa el estado del tráfico en un instante de tiempo en esa ubicación.</p>
+
+<p>Puedes encontrar información mucho más técnica y detallada acerca del conjunto de datos en <a href="https://www.iarai.ac.at/traffic4cast/"><em>The Traffic4casting challenge 2019</em></a>.</p>
+
+<h2 id="y-cómo-se-hace-una-imagen-con-todo-eso">y ¿cómo se hace una imagen con todo eso?</h2>
+
+<p>Pues es justo ahí donde aparece Python y algunas librerías muy útilies.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">h5py</span>
+<span class="kn">import</span> <span class="nn">numpy</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+</code></pre></div></div>
+<p><em>h5py</em> nos va a permitir manipuar los archivos HDF5 de extensión .h5, con <em>numpy</em> vamos a transformat los arreglos mltidemncionales en matrices sencillas de nxn y  <em>matplotlib</em> nos va a permitor generar los gráficos. Ahora tenemos todo para iniciar, lo primero va a ser cargar el archivo.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">inpath</span> <span class="o">=</span> <span class="s">'/path/of/file/filename.h5'</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">h5py</span><span class="p">.</span><span class="n">File</span><span class="p">(</span><span class="n">inpath</span><span class="p">,</span> <span class="s">'r'</span><span class="p">)</span>
+
+<span class="c1"># Estructura propia de los archivos HDF5
+</span><span class="n">keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="n">a_group_key</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">keys</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">a_group_key</span><span class="p">])</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">:]]</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="p">.</span><span class="n">stack</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div></div>
+<p>Esta parte del código va a permitir acceder directamente a los datos que es lo que nos interesa. la función <em>numpy.stack</em> va a apilar las matrices de datos que va a extrayendo creando arreglos de numpy. Este tipo de archivos permiten almacenar grandes volúmenes de datos por lo que en ocaciones pueden tener varias ‘keys’, en este caso solo tenemos una por lo que acceder a los datos es bastante sencillo (solo copié y pegué este código de la documentación oficial).</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">framearray</span> <span class="o">=</span> <span class="n">numpy</span><span class="p">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">495</span><span class="p">,</span> <span class="mi">436</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">int</span><span class="p">)</span> 
+<span class="n">nuchannel</span> <span class="o">=</span> <span class="mi">0</span> 
+
+<span class="k">for</span> <span class="n">blockidx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">288</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">rowidx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">494</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">colidx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">435</span><span class="p">):</span>
+            <span class="n">framearray</span><span class="p">[</span><span class="n">rowidx</span><span class="p">,</span> <span class="n">colidx</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">blockidx</span><span class="p">,</span> <span class="n">rowidx</span><span class="p">,</span> <span class="n">colidx</span><span class="p">,</span> <span class="n">nuchannel</span><span class="p">]</span>
+</code></pre></div></div>
+<p>Con esto vamos a armar un arreglo de 3 dimensiones ya que elegimos un solo canal, la idea inicial es graficar cada canal independientente, además va a estar en formato numpy lo que lo hace más fácil de manejar. Dado que tenemos 3 canales y cada canal usa valores valores enre 0 y 255, me pareció buena idea usar un sistema de colores R,G,B. para esme armé un función para crear una paleta de colores personalizada.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">matplotlib.colors</span> <span class="kn">import</span> <span class="n">ListedColormap</span><span class="p">,</span> <span class="n">LinearSegmentedColormap</span>
+
+<span class="k">def</span> <span class="nf">createcolormap</span><span class="p">(</span><span class="n">nuchannel</span><span class="p">):</span>
+ 
+     <span class="n">ltcolors</span> <span class="o">=</span> <span class="p">[]</span>
+     <span class="k">for</span> <span class="n">colhex</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">253</span><span class="p">):</span>
+ 
+         <span class="n">hexstr</span> <span class="o">=</span> <span class="nb">hex</span><span class="p">(</span><span class="n">colhex</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="s">'0x'</span><span class="p">,</span><span class="s">''</span><span class="p">)</span>
+ 
+         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">hexstr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+             <span class="n">hexstr</span> <span class="o">=</span> <span class="s">'0%s'</span><span class="o">%</span><span class="n">hexstr</span>
+ 
+         <span class="k">if</span> <span class="n">nuchannel</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+             <span class="n">rgbstr</span> <span class="o">=</span> <span class="s">'#%s0000'</span><span class="o">%</span><span class="n">hexstr</span> <span class="c1"># red
+</span>         <span class="k">elif</span> <span class="n">nuchannel</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+               <span class="n">rgbstr</span> <span class="o">=</span> <span class="s">'#00%s00'</span><span class="o">%</span><span class="n">hexstr</span> <span class="c1"># green
+</span>         <span class="k">else</span><span class="p">:</span>
+             <span class="n">rgbstr</span> <span class="o">=</span> <span class="s">'#0000%s'</span><span class="o">%</span><span class="n">hexstr</span> <span class="c1"># blue
+</span> 
+         <span class="n">ltcolors</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">rgbstr</span><span class="p">)</span>
+ 
+     <span class="n">cmap</span> <span class="o">=</span> <span class="n">ListedColormap</span><span class="p">(</span><span class="n">ltcolors</span><span class="p">)</span>
+     <span class="k">return</span> <span class="n">cmap</span>
+
+</code></pre></div></div>
+
+<p>Esta función va a usar el número del canal para generar los valores RGB que van a componer el mapa de colores de cada imagen.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">save_plotframe</span><span class="p">(</span><span class="n">frame2plot</span><span class="p">,</span><span class="n">custcmap</span><span class="p">,</span><span class="n">nublock</span><span class="p">,</span><span class="n">nuchannel</span><span class="p">):</span>
+
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="p">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">495</span><span class="p">,</span><span class="mi">436</span><span class="p">))</span>
+    <span class="n">plt</span><span class="p">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">frame2plot</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">custcmap</span><span class="p">)</span>
+    <span class="n">plt</span><span class="p">.</span><span class="n">axis</span><span class="p">(</span><span class="s">'off'</span><span class="p">)</span>
+    <span class="n">plt</span><span class="p">.</span><span class="n">title</span><span class="p">(</span><span class="s">'block %s'</span><span class="o">%</span><span class="n">nublock</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="p">.</span><span class="n">show</span><span class="p">()</span>
+    <span class="n">fig</span><span class="p">.</span><span class="n">savefig</span><span class="p">(</span><span class="s">'frames/ch%s/%s.png'</span><span class="o">%</span><span class="p">(</span><span class="n">nuchannel</span><span class="p">,</span><span class="n">nublock</span><span class="p">))</span>
+    <span class="n">plt</span><span class="p">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>La función save_plotframe va generar las 288 imágenes que componen un día usando maplotlib y las va a guardar en la direccion que más nos guste. finalmente vamos a usar dos funciones que nos van a permitir generar el gif animado.</p>
+
+<center>
+<img src="/images/articles/city-pixel/ch0.png" alt="Canal 0" width="200" />
+<img src="/images/articles/city-pixel/ch1.png" alt="Canal 1" width="200" />
+<img src="/images/articles/city-pixel/ch2.png" alt="Canal 2" width="200" />
+</center>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">PIL</span> <span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">import</span> <span class="nn">imageio</span>
+
+<span class="k">def</span> <span class="nf">cropimagesfromdir</span><span class="p">(</span><span class="n">inpath</span><span class="p">,</span><span class="n">outpath</span><span class="p">):</span>
+ 
+     <span class="n">f</span> <span class="o">=</span> <span class="p">[]</span>
+ 
+     <span class="k">for</span> <span class="p">(</span><span class="n">dirpath</span><span class="p">,</span> <span class="n">dirnames</span><span class="p">,</span> <span class="n">filenames</span><span class="p">)</span> <span class="ow">in</span> <span class="n">walk</span><span class="p">(</span><span class="n">inpath</span><span class="p">):</span>
+         <span class="k">for</span> <span class="n">dirname</span> <span class="ow">in</span> <span class="n">dirnames</span><span class="p">:</span>
+             <span class="n">path</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirpath</span><span class="p">,</span><span class="n">dirname</span><span class="p">)</span>
+         <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">filenames</span><span class="p">:</span>
+             <span class="n">file_path</span> <span class="o">=</span> <span class="s">"%s/%s"</span><span class="o">%</span><span class="p">(</span><span class="n">dirpath</span><span class="p">,</span><span class="n">filename</span><span class="p">)</span>
+ 
+             <span class="n">im</span> <span class="o">=</span> <span class="n">Image</span><span class="p">.</span><span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+     
+             <span class="c1"># im.crop((left, top, right, bottom))
+</span>             <span class="n">region</span> <span class="o">=</span> <span class="n">im</span><span class="p">.</span><span class="n">crop</span><span class="p">((</span><span class="mi">620</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">1290</span><span class="p">,</span> <span class="mi">880</span><span class="p">))</span>
+             <span class="n">region</span><span class="p">.</span><span class="n">save</span><span class="p">(</span><span class="s">"%s/%s"</span><span class="o">%</span><span class="p">(</span><span class="n">outpath</span><span class="p">,</span><span class="n">filename</span><span class="p">))</span>
+ 
+ 
+ <span class="k">def</span> <span class="nf">creategif</span><span class="p">(</span><span class="n">outpath</span><span class="p">):</span>
+     <span class="n">images</span> <span class="o">=</span> <span class="p">[]</span>
+ 
+     <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">288</span><span class="p">):</span>
+         <span class="n">images</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">imageio</span><span class="p">.</span><span class="n">imread</span><span class="p">(</span><span class="s">'%s/%s.png'</span><span class="o">%</span><span class="p">(</span><span class="n">outpath</span><span class="p">,</span><span class="n">idx</span><span class="p">)))</span>
+ 
+     <span class="n">imageio</span><span class="p">.</span><span class="n">mimsave</span><span class="p">(</span><span class="s">'%s/animation.gif'</span><span class="o">%</span><span class="n">outpath</span><span class="p">,</span> <span class="n">images</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><em>cropimagesfromdir</em> va a recortar las imágenes que en mi caso tenian algunos bordes adicionales que no necesitaba. 
+<em>creategif</em> va a generar el gif animado usando la librería <em>imageio</em>.</p>
+
+<center>
+<img src="/images/articles/city-pixel/ch0_animation.gif" alt="Canal 0" width="200" />
+<img src="/images/articles/city-pixel/ch1_animation.gif" alt="Canal 1" width="200" />
+<img src="/images/articles/city-pixel/ch2_animation.gif" alt="Canal 2" width="200" />
+</center>
+
+<p>El resultado final me deja bastante satisfecho, para mi es una herramienta muy útil ya que me permíte ver el comportamiento de los datos dentro dentro de un archivo y entender los momentos de mayor flujo de vehículos y enfocar mis esfuerzos en analizar esa parte del día.</p>
+
+<p>Si te interesa conocer más sobre como funciona y la implementación completa de la solución podés ver mi repositorio de github <a href="https://github.com/avelezd/plot_h5maps">ploth5maps - Plotting pixel maps from HDF5 files</a>.</p>
+
+<p>Espero que les resulte tán útil como a mi.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[El nombre de este post me sigue sonando extráño pero resúme bastante bien su contenido, desde hace un tiempo estoy trabajando con un conjunto de datos que describe el flujo de tráfico de 3 grandes ciudades europeas:]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/city-pixel/header.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/city-pixel/header.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">(Research) Manipular archivos extensión h5</title><link href="http://0.0.0.0:4000/research_reading_h5files/" rel="alternate" type="text/html" title="(Research) Manipular archivos extensión h5" /><published>2020-01-21T00:00:00+00:00</published><updated>2020-01-21T00:00:00+00:00</updated><id>http://0.0.0.0:4000/research_reading_h5files</id><content type="html" xml:base="http://0.0.0.0:4000/research_reading_h5files/"><![CDATA[<p>hello world!</p>]]></content><author><name></name></author><summary type="html"><![CDATA[hello world!]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/defaultbk.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/defaultbk.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">IARAI traffic4casting competition 2019 - Análisis de resultados y datos.</title><link href="http://0.0.0.0:4000/IARAI_traffic4casting_contest_2019_research/" rel="alternate" type="text/html" title="IARAI traffic4casting competition 2019 - Análisis de resultados y datos." /><published>2020-01-13T00:00:00+00:00</published><updated>2020-01-13T00:00:00+00:00</updated><id>http://0.0.0.0:4000/IARAI_traffic4casting_contest_2019_research</id><content type="html" xml:base="http://0.0.0.0:4000/IARAI_traffic4casting_contest_2019_research/"><![CDATA[<p><img src="/images/articles/IARAI_Logo.jpg" alt="IARAI Logo" /></p>
+
+<p>Mientras buscaba información para iniciar mi trabajo de tesis, encontré (gracias a la recomendación de mi director de tesis) la página del IARAI - Institute of advantage research in artificial intelligence quienes lanzaron para el año 2019 una competencia de Traffic4casting, este documento registra el análisis que hice sobre los datos y algunas de las soluciones con mejores puntajes. Al final de esta investigación espero obtener información suficiente para determinar si conviene usar este mismo conjunto de datos para evaluar el rendimiento de diferentes técnicas para predecir los estados futuros del tráfico en ciudades como Berlín, Estambul y Moskow.</p>
+
+<p>toda la información y datos del concurso se pueden encontrar en <a href="https://www.iarai.ac.at/traffic4cast/">traffic4cast - IARAI</a>.</p>
+
+<p>Durante la competencia se creo un <a href="https://github.com/iarai/NeurIPS2019-traffic4cast">repositorio de github</a> con código útil para leer el formato de los archivos, lo primero que me interesa hacer es ver que formato tienen los archivos, asi que lo primero que quiero hacer es leer uno de los archivos que descargué, lo primero que veo en la página con la información del conjunto de datos es que se encuentran en <a href="https://en.wikipedia.org/wiki/Hierarchical_Data_Format">formato HDF5</a>, el cual parece ser muy bueno para manejar grandes volúmenes de información. Acá tenemos el primer tropezón (al menos para mí), el formato del archivo no lo entiendo muy bien y esto me dificulta entender el problema.</p>
+
+<h2 id="problema-1-definición-del-problema">Problema 1: Definición del problema.</h2>
+<p>Por lo que entiendo hasta ahora, disponemos de 3 conjuntos de datos de 3 ciudades distintas (Berlin, Estambul y Mocow), cada ciudad fue dividida en cuadriculas de rectangulos iguales, para dividir la información generada durante el día se contabilizaron los registros de ubicaciones de gps dentro de cada rectangulo en rangos de 5 minutos, tambien se registraron en ese rango valores de velocidad promedio y la dirección(no estoy muy seguro de esto todavia).</p>
+
+<p>Para cada ciudad tenemos 3 carpetas:</p>
+<ul>
+  <li><strong>training:</strong> 285 archivos</li>
+  <li><strong>validation:</strong> 7 archivos</li>
+  <li><strong>test:</strong> 72 archivos</li>
+</ul>
+
+<p><em>Los archivos tienen formato HDF5</em></p>
+
+<p>Cada archivo representa un día y la fecha correspondiente está en formato ISO como el nombre del archivo:</p>
+
+<p><img src="/images/articles/test_files_names.png" alt="filesnames" /></p>
+
+<p>Por lo que entiendo, cada archivo debe contener información de los cuadros del mapa con formato (t,h,w,c):</p>
+<ul>
+  <li><strong>t:</strong> es la cantidad de marcas registradas en la celda en el periodo de 5 minutos medido.</li>
+  <li><strong>h:</strong> Altura de la celda.</li>
+  <li><strong>w:</strong> Ancho de la celda.</li>
+  <li><strong>c:</strong> Canal de color.</li>
+</ul>
+
+<p>Esto me da a entender que cada archivo almacena un volumen de datos importante, es decir que cada archivo debería contener información de cada celda del mapa, con una medicion cada 5 minutos, la cantidad de tensores deben ser: 1440 minutos / 5 minutos =~ 288 archivos.
+esto multiplicado por la cantidad de celdas generadas en cada mapa.
+Resulta un poco extraño que se parezca tanto la cantidad de archivos que espero por día (288) a la cantidad de archivos en la carpeta de <strong>training</strong> de cada ciudad, pero eso es lo que estamos resolviendo en este momento precisamente. Por ahora voy a revisar la información porpia de cada archivo para ver que pruebas recolectamos para resolver este problema.</p>
+
+<p><img src="/images/articles/training_berlin_4casting.png" alt="training" /></p>
+
+<p>Todos los archivos tienen gran tamaño, la mayoría por arriba de los 10 MB, por lo que parece que la teoría de que almacenen muchos datos parece tener sentido (eso y que el formato HDF5 esta especialmente diseñado para almacenr grandes volumenes de datos), el tamaño de los conjuntos de datos de cada ciudad varía significativamente:</p>
+
+<p><img src="/images/articles/zipfiles_size.png" alt="training" /></p>
+
+<p>Hasta ahora concluí que Moskow es la ciudad más grande, un mapa más grande genera un mayor cantidad de celdas por lo que se generan más datosi, simplemente los archivos de cada día van a tener mayor tamaño. En cierta medida valida mi teoría de que cada archivo .h5 contiene toda la información de todas las celdas durante todo el día.</p>
+
+<p>El objetivo de la competencia es predecir las 3 siguientes imagenes del trafico, entiendo que cada registro de 5 minutos contiene información de cada celda, esos 5 minutos se van a ver grid de arreglos de la forma (t,h,w,c) uno por cada celda y esto representará una imagen:</p>
+
+<p><img src="/images/articles/hdf5_5mins_explained_v1.png" alt="hdf5 descripcion1" /></p>
+
+<p>Si agregamos el canal del color seguramente vamos a tener una imagen con algunos punto mas luminosos que otros, aunque el canal de color sigue siendo un misterio esto nos da una pista de como puede ser que lo estan usando. por tanto el objetivo de la competencia debe ser encontrar las siguientes 3 imagenes o arreglos de tensores en un momento particular del día, esto para cada ciudad.</p>
+
+<h2 id="problema-2-como-ver-el-contenido-de-los-archivos">Problema 2: ¿Como ver el contenido de los archivos?</h2>
+<p>Todo lo anterior parece muy convincente pero es necesario validarlo, para esto hay que ver que contiene un archivo en formato HDF5, por ahora voy a ver archivos de Berlin uqe que parece ser la ciudad más pequeña basandome en los datos.</p>
+
+<p>En el contenido que compartieron en github hay varios archivos que manipulan los archivos, voy a buscar más información de este formato y ver que contienen. La primera exploración la hago siguiendo la <a href="http://docs.h5py.org/en/stable/quick.html#quick">documentación oficial</a>.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span><span class="kn">import</span> <span class="nn">h5py</span>
+<span class="o">&gt;&gt;&gt;</span><span class="n">f</span> <span class="o">=</span> <span class="n">h5py</span><span class="p">.</span><span class="n">File</span><span class="p">(</span><span class="o">&lt;</span><span class="n">file_path</span><span class="o">&gt;</span><span class="p">,</span> <span class="s">'r'</span><span class="p">)</span>
+</code></pre></div></div>
+<p>Con esto se carga el archivo tipo hdf5 a python, h5py.File es como un diccionario que puede contener varias llaves, en este caso:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="p">[</span><span class="s">'array'</span><span class="p">]</span> 
+</code></pre></div></div>
+<p>Parece que el archivo contiene un un conjunto de datos llamado ‘array’.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="n">dset</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s">'array'</span><span class="p">]</span>
+</code></pre></div></div>
+
+<p>Ahora podemos acceder a las propiedades del conjunto de datos.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">&gt;&gt;&gt;</span> <span class="n">dset</span><span class="p">.</span><span class="n">shape</span>
+<span class="p">(</span><span class="mi">288</span><span class="p">,</span> <span class="mi">495</span><span class="p">,</span> <span class="mi">436</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">dset</span><span class="p">.</span><span class="n">dtype</span>
+<span class="n">dtype</span><span class="p">(</span><span class="s">'uint8'</span><span class="p">)</span>
+</code></pre></div></div>
+<p>Como menciona la documentación, el contenido es un entero de 8 bits unsigned (todavia no se que quiere decir esto), para los archivos de test esta misma prueba deberia entregar un entero de 16 bits signed.</p>
+
+<p>El archivo <em>h5shape.py</em> en la carpeta <em>utils</em> manipula el archivo h5 para obtener la forma que tiene el conjunto de datos:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>(1, 288, 495, 436, 3)
+</code></pre></div></div>
+<p>Aunque ahora tengo un resultado, no entiendo muy bien de que se trata, pero el valor es el mismo para diferentes archivos en el mismo directorio.
+Para la ciudad Istambul en los directorios de training y validation generó el mismo resultado.
+Incluso con archivos de otro directorio el resultado es el mismo, el código es:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    
+    
+    <span class="n">file_path</span> <span class="o">=</span> <span class="s">'../..your_path../'</span>
+    <span class="n">fr</span> <span class="o">=</span> <span class="n">h5py</span><span class="p">.</span><span class="n">File</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s">'r'</span><span class="p">)</span>
+    <span class="n">a_group_key</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">fr</span><span class="p">.</span><span class="n">keys</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">fr</span><span class="p">[</span><span class="n">a_group_key</span><span class="p">])</span>
+
+    <span class="c1"># get relevant test cases
+</span>    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">:]]</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="p">.</span><span class="n">stack</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    
+    <span class="n">data</span><span class="p">.</span><span class="n">shape</span>
+</code></pre></div></div>
+
+<p>Es decir todos los archivos tienen esta forma, pero ¿que significa eso?, eso es lo que vamos a averiguar.
+Revisando un poco el contenido del código, veo en los comentarios que dice <em>“This script takes as an input a zipped h5 file and spits out the shape of the tensor it contains.”</em>, así que esos valores representan la forma que tiene el tensor (whaaat?).</p>
+
+<p>Segú la documentación de h5py un archivo h5 cuando se carga con la funcion <em>File</em> genera una estructura similar a un diccionario, lo que se obtienen en la variable <em>a_group_key</em> es el listado de “llaves” de ese diccionario, en este caso solo tenemos un solo elemento y su llave es “array”. Ese elemento es de tipo <a href="http://docs.h5py.org/en/stable/high/dataset.html#dataset">HDF5 Dataset</a>, la documentación dice que son muy parecidos a los datasets de numpy y las operaciones más basicas son <em>shape</em>,<em>size</em> y <em>dtype</em>.</p>
+
+<p>Parece que el shape describe la cantidad de registros por cada “dimensión” del tensor, por lo que 288 debería corresponder a la cantidad de bloques de 5 minutos por un dia, el 3 debería equivaler a los 3 posibles canales de color, los otros dos valores 495 y 436 deberían corresponder a la altura y el ancho de las celdas, pero antes se mencionó que las celdas eran de 100m x 100m, esto es lo que me hace ruido, parece esa es la cantidad de mediciones, en ese caso los valores deberían ser iguales, ademas si todas las ciudades tienen la misma cantidad de mediciones implica que los lugares medidos son todos iguales y las variaciones se dan por la cantidad de marcas en cada celda (Lo cual resulta bastante improbable, el aumento de ese valor no afecta tanto el crecimiento del archivo.</p>
+
+<p>Los ganadores de la competencia de IARAI traffic4casting 2019, publicaron las soluciones y algunos de ellos publicaron el código fuente de la solución que generaron, el siguiente post resume el proceso de research analizando esos papers y código fuente para buscar una manera de leer y manipular los datos de los archivos .h5:</p>]]></content><author><name></name></author><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/defaultbk.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/defaultbk.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Como instalar PostgreSQL 10.10 en Ubuntu 18.04</title><link href="http://0.0.0.0:4000/psql_postgresql_interactive_terminal/" rel="alternate" type="text/html" title="Como instalar PostgreSQL 10.10 en Ubuntu 18.04" /><published>2019-12-27T00:00:00+00:00</published><updated>2019-12-27T00:00:00+00:00</updated><id>http://0.0.0.0:4000/psql_postgresql_interactive_terminal</id><content type="html" xml:base="http://0.0.0.0:4000/psql_postgresql_interactive_terminal/"><![CDATA[<p>En este articulo describe los siguientes pasos:</p>
+
+<ul>
+  <li>Instalar PostgreSQL desde línea de comandos</li>
+  <li>Crear usuarios y bases de datos usando psql</li>
+  <li>Configurar DBeaver para administrar las bases de datos</li>
+</ul>
+
+<p>Este es un sencillo tutorial que escribí mientras instalaba sobre  mi Ubuntu 18.04 Bionic Beaver un motor de base de datos PostgreSQL 10.10, luego con la ayuda de terminal interactiva de PostgreSQL (<strong>psql</strong>) crear un nuevo usuario y una nueva base de datos  asociado al usuario de mi maquina, finalmente para la administración y manipulación de los datos elegí el cliente SQL DBveaber.</p>
+
+<p><img src="/images/articles/postgresql_logo280x247.jpg" alt="PostgreSQL Logo" />
+<img src="/images/articles/dbeaver_logo352x137.png" alt="DBeaver Logo" /></p>
+
+<p>La mayor parte de la información la encontré en <a href="https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04">How To Install and Use PostgreSQL on Ubuntu 18.04</a>, si desea ampliar la información de este árticulo le recomiendo que lo lea.</p>
+
+<h2 id="instalando-postgresql">Instalando PostgreSQL</h2>
+<p>Los repositorios de Ubuntu por defecto contienen los paquetes de Postgres, por lo que se puede instalar directamente usando <code class="language-plaintext highlighter-rouge">apt</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> sudo apt update
+ sudo apt install postgresql postgresql-contrib
+</code></pre></div></div>
+
+<h3 id="que-es-postgresql-contrib"><em>¿Que es postgresql-contrib?</em></h3>
+<p><em>El paquete llamado <code class="language-plaintext highlighter-rouge">contrib</code>, según se describe en <a href="https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781788474481/1/ch01lvl1sec16/postgresql-contrib">PostgreSQL 10 High Performance</a>, contiene módulos que hacen parte del core de postgreSQL pero que no son necesarias para su funcionamiento, lo cual no me resultó muy claro, así que busqué un poco más y encontré en la documentación oficial de PostgreSQL un dato más concreto.</em></p>
+
+<p><em><code class="language-plaintext highlighter-rouge">contrib</code> parece ser un grupo de módulos útiles que aún se encuentran en un estado muy experimental, que muy pocas personas usan, como lo describen en <a href="https://www.postgresql.org/docs/current/contrib.html">Appendix F. Additional Supplied Modules</a>. Está respuesta tampoco me resultó del todo clara pero parece que algunas de las herramientas de análisis que incluye pueden ser útiles, así que lo instalé de todos modos pero NO es necesario para el proceso que estamos haciendo.</em></p>
+
+<p>Luego de la instalación se crea una nueva cuenta de usuario de Ubuntu llamada <strong>postgres</strong>, si se ejecuta el comando <strong><code class="language-plaintext highlighter-rouge">cat /etc/passwd | grep postgres</code></strong> en la terminal y el resultado debería ser muy similar a esto:</p>
+
+<p><img src="/images/articles/etc_password_postgres.png" alt="Usuario postgres ubuntu" /></p>
+
+<p>Esto sucede porque por defecto PostgreSQL está configurado para usar el tipo de autenticación <code class="language-plaintext highlighter-rouge">ident</code>, el cual permite utilizar un usuario del sistema operativo como usuario válido de la base de datos. PostgreSQL soporta multiples métodos para la autenticación de clientes, si desea conocer más sobre configuraciones alternativas puede referirse a <a href="http://www.postgresql.org/docs/current/static/admin.html">PostgreSQL Administrator’s Guide</a>.</p>
+
+<p>En este momento el motor de base de datos está instalado y funcionando, para poder usarlo vamos a cambiar de usuario por nuevo creado por defecto usando.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sudo -i -u postgres
+</code></pre></div></div>
+<p>desde ahí directamente se puede ejecutar la terminal interactiva de PostgreSQL conocida como <strong>psql</strong>, ejecutando el comando:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pslq
+</code></pre></div></div>
+
+<p>psql es el front-end terminal-based para PostgresQL, permite interactuar directamente con el motor de base de datos, para más información acerca de psql refierase al documento oficial de <a href="https://www.postgresql.org/docs/12/app-psql.html">psql</a></p>
+
+<p><img src="/images/articles/psql_prompt.png" alt="Ususario Postgres" /></p>
+
+<p>Al momento de iniciar el prompt con el usuario postgres debería obteber una imagen similar a la anterior, desde este punto vamos a poder  administrar el motor de la base de datos, inicialmente el usuario postgres está conectado a una base de datos con el mismo nombre. A esta altura tenemos instalado un motor de base de datos funcional, lo que vamos a hacer en adelante será crear un nuevo usuario asociado a un usuario existente en nuestra máquina.</p>
+
+<h2 id="configuración-básica-usando-psql">Configuración básica usando psql</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\l
+</code></pre></div></div>
+<p>Lista de las bases de datos existentes.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>\du
+</code></pre></div></div>
+<p>Lista de usuarios existentes en la base de datos.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nx">fancyAlert</span><span class="p">(</span><span class="nx">arg</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">if</span><span class="p">(</span><span class="nx">arg</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">$</span><span class="p">.</span><span class="nx">facebox</span><span class="p">({</span><span class="na">div</span><span class="p">:</span><span class="dl">'</span><span class="s1">#foo</span><span class="dl">'</span><span class="p">})</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>]]></content><author><name></name></author><summary type="html"><![CDATA[En este articulo describe los siguientes pasos:]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/defaultbk.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/defaultbk.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Hello githubpages world!</title><link href="http://0.0.0.0:4000/Hello-world/" rel="alternate" type="text/html" title="Hello githubpages world!" /><published>2019-10-05T00:00:00+00:00</published><updated>2019-10-05T00:00:00+00:00</updated><id>http://0.0.0.0:4000/Hello-world</id><content type="html" xml:base="http://0.0.0.0:4000/Hello-world/"><![CDATA[<p><img src="/images/articles/head1.png" alt="post head" /></p>
+
+<p>Bienvenid@s a <a href="https://avelezd.github.io/">avelezd + github</a>, este es mi blog personal, aunque en realidad es más una libreta anoaciones donde registro los experimentos que aplico a diferentes conjuntos de datos con el propósito de entender en profundidad muchas técnicas de machine learning, además voy a registrar mi experiencia tras probar algunas herramientas (programas, scripts, librerias, módulos, etc.) durante el desarrollo de cada uno de los experimentos.</p>
+
+<p>el único objetivo de este espacio es mantener un registro de los temas que voy investigando para evitar que ese conocimiento se pierda con el tiempo y tener que aprenderlo nuevamente, es decir que estas anotaciones son básicamente para mi pero si alguien las encuentra útilies es libre de usarlas, ampliarlas, transformarlas y compartirlas.</p>
+
+<p>Este blog fue desarrollado gracias <a href="https://jekyllrb.com/">Jekyll</a>, un generador de sitios estáticos que funciona muy bien para proyectos de Github, pueden encontrar el repositorio de jekyll en <a href="https://github.com/jekyll/jekyll">Jekyll Repository</a>.
+Como plantilla utilizé <a href="https://github.com/barryclark/jekyll-now">Jekyll Now</a> lo cual me ahorro un montón de tiempo de programación y diseño, por lo menos para la versión inicial me resultó perfecto. Agregué algunos cambios pequeños a la plantilla original sobre los cuales escribiré en un próximo post.
+Espero que les resulte útil o por lo  menos interesante.</p>
+
+<h2 id="licenciamiento">Licenciamiento</h2>
+
+<p>Este espacio esta enteramente dedicado a la investigación sin animo de lucro, por tanto el sitio no cuenta con ningún tipo de publicidad desde su inicio, no existen suscripciones pagas ni membrecias. El icono utlizado en el título:</p>
+
+<p><img src="/images/chip128.png" alt="blog icon" /></p>
+
+<p>Fue creado por <a href="https://www.flaticon.com/authors/freepik">Freepik</a> de <a href="http://www.flaticon.com/">flaticon</a>.</p>
+
+<p><img src="/images/articles/cc_by_sa.png" alt="cc licence" /></p>
+
+<p>Todo el contenido de este blog fue creado y compartido bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">Attribution-ShareAlike</a> de <a href="https://creativecommons.org/">Creative Commons</a>.</p>
+
+<p>Para más información sobre este y otros proyectos visite mis <a href="https://github.com/avelezd">repostorios de github</a>.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://0.0.0.0:4000/images/articles/hello-world/header.png" /><media:content medium="image" url="http://0.0.0.0:4000/images/articles/hello-world/header.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
